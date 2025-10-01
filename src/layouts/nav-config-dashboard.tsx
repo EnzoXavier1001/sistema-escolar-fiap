@@ -19,8 +19,8 @@ export const navData = [
     icon: icon('ic-analytics'),
   },
   {
-    title: 'User',
-    path: '/user',
+    title: 'Estudantes',
+    path: '/students',
     icon: icon('ic-user'),
   },
   {
