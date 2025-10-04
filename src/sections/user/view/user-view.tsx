@@ -1,5 +1,6 @@
 import type { IStudent } from 'src/@types/Student';
 
+import { useNavigate } from 'react-router-dom';
 import { useState, useEffect, useCallback } from 'react';
 
 import Box from '@mui/material/Box';
@@ -10,9 +11,8 @@ import TableBody from '@mui/material/TableBody';
 import Typography from '@mui/material/Typography';
 import TableContainer from '@mui/material/TableContainer';
 import TablePagination from '@mui/material/TablePagination';
-import { useNavigate } from 'react-router-dom';
 
-import { endpoint } from 'src/api/api';
+import { StudentService } from 'src/services/student';
 import { DashboardContent } from 'src/layouts/dashboard';
 
 import { Iconify } from 'src/components/iconify';
@@ -43,9 +43,8 @@ export function UserView() {
   const notFound = !dataFiltered.length && !!filterName;
 
   useEffect(() => {
-
     async function getStudents() {
-      const { data } = await endpoint.get('/alunos');
+      const { data } = await StudentService.getAll();
       console.log(data)
       setStudents(data);
     }

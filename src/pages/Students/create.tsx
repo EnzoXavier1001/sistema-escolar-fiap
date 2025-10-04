@@ -1,15 +1,21 @@
+import { z } from 'zod';
+import { useEffect } from 'react';
+import { useParams } from 'react-router-dom';
+import { useForm, Controller } from 'react-hook-form';
+import { zodResolver } from '@hookform/resolvers/zod';
+
 import Box from '@mui/material/Box';
 import Card from '@mui/material/Card';
+import Grid from '@mui/material/Grid';
 import Button from '@mui/material/Button';
 import TextField from '@mui/material/TextField';
 import Typography from '@mui/material/Typography';
-import Grid from '@mui/material/Grid';
-import { zodResolver } from '@hookform/resolvers/zod';
-import { useForm } from 'react-hook-form';
-import { FormControl, InputLabel, MenuItem, Select } from '@mui/material';
-import { z } from 'zod';
+import { Select, MenuItem, InputLabel, FormControl } from '@mui/material';
 
-import { endpoint } from 'src/api/api';
+import { useAuth } from 'src/hooks/useAuth';
+
+import { StudentService } from 'src/services/student';
+import { AddressService } from 'src/services/address';
 import { DashboardContent } from 'src/layouts/dashboard';
 
 const StudentSchema = z.object({
@@ -28,24 +34,47 @@ const StudentSchema = z.object({
 type StudentSchema = z.infer<typeof StudentSchema>;
 
 export function StudentCreate() {
-  const { register, handleSubmit, formState: { errors } } = useForm<StudentSchema>({
+  const { token } = useAuth();
+  const { id } = useParams();
+  const isEditing = Boolean(id);
+
+  const { register, handleSubmit, setValue, reset, formState: { errors }, control } = useForm<StudentSchema>({
     resolver: zodResolver(StudentSchema),
   });
 
+  useEffect(() => {
+    async function getStudentData() {
+    if (isEditing) {
+      const response = await StudentService.getById(id!);
+      reset(response.data);
+    }
+  }
+
+  getStudentData();
+  }, [id, isEditing, reset]);
+
   async function sendForm(data: StudentSchema) {
     try {
-      const response = await endpoint.post('/alunos', data, {
-        headers: {
-          'Content-Type': 'application/json',
-          Authorization: `Bearer <SEU_TOKEN_AQUI>`,
-        },
-      });
-
+      let response;
+      if (isEditing) {
+        response = await StudentService.update(id!, data, token!);
+      } else {
+        response = await StudentService.create(data, token!);
+        alert('Estudante cadastrado com sucesso!');
+      }
       console.log(response);
-      alert('Estudante cadastrado com sucesso!');
     } catch (error) {
       console.error(error);
-      alert('Erro ao cadastrar estudante. Verifique os dados e tente novamente.');
+      alert('Erro ao salvar estudante. Verifique os dados e tente novamente.');
+    }
+  }
+
+  async function handleCepBlur(cep: string) {
+    const { data } = await AddressService.getByCep(cep);
+    if (!data.erro) {
+      setValue('endereco', data.logradouro);
+      setValue('cidade', data.localidade);
+      setValue('estado', data.uf);
     }
   }
 
@@ -53,7 +82,7 @@ export function StudentCreate() {
     <DashboardContent>
       <Box sx={{ mb: 5, display: 'flex', alignItems: 'center' }}>
         <Typography variant="h4" sx={{ flexGrow: 1 }}>
-          Cadastrar Estudante
+          {isEditing ? 'Editar Estudante' : 'Cadastrar Estudante'}
         </Typography>
       </Box>
 
@@ -61,60 +90,79 @@ export function StudentCreate() {
         <form onSubmit={handleSubmit(sendForm)}>
           <Grid container spacing={2}>
             <Grid size={12}>
-              <TextField fullWidth label="Nome Completo" {...register('nomeAluno')} />
+              <TextField InputLabelProps={{ shrink: true }} fullWidth label="Nome Completo" {...register('nomeAluno')} />
               {errors.nomeAluno && <span style={{ color: 'red' }}>{errors.nomeAluno.message}</span>}
             </Grid>
 
             <Grid size={3}>
-              <TextField fullWidth label="CPF" {...register('cpf')} />
+              <TextField InputLabelProps={{ shrink: true }} fullWidth label="CPF" {...register('cpf')} />
               {errors.cpf && <span style={{ color: 'red' }}>{errors.cpf.message}</span>}
             </Grid>
             <Grid size={3}>
-              <FormControl fullWidth>
-                <InputLabel id="sexo-label">Sexo</InputLabel>
-                <Select labelId="sexo-label" label="Sexo" {...register('sexo')}>
-                  <MenuItem value="M">Masculino</MenuItem>
-                  <MenuItem value="F">Feminino</MenuItem>
-                </Select>
-                {errors.sexo && <span style={{ color: 'red' }}>{errors.sexo.message}</span>}
-              </FormControl>
+             <Controller
+                name="sexo"
+                control={control}
+                render={({ field }) => (
+                  <FormControl fullWidth>
+                    <InputLabel id="sexo-label">Gênero</InputLabel>
+                    <Select
+                      labelId="sexo-label"
+                      {...field}
+                      value={field.value || ''} 
+                    >
+                      <MenuItem value="M">Masculino</MenuItem>
+                      <MenuItem value="F">Feminino</MenuItem>
+                    </Select>
+                    {errors.sexo && (
+                      <span style={{ color: 'red' }}>{errors.sexo.message}</span>
+                    )}
+                  </FormControl>
+                )}
+              />
             </Grid>
             <Grid size={3}>
-              <TextField fullWidth label="Telefone" {...register('telefone')} />
+              <TextField InputLabelProps={{ shrink: true }} fullWidth label="Telefone" {...register('telefone')} />
               {errors.telefone && <span style={{ color: 'red' }}>{errors.telefone.message}</span>}
             </Grid>
 
             <Grid size={6}>
-              <TextField fullWidth type="email" label="E-mail" {...register('emailAluno')} />
+              <TextField InputLabelProps={{ shrink: true }} fullWidth type="email" label="E-mail" {...register('emailAluno')} />
               {errors.emailAluno && <span style={{ color: 'red' }}>{errors.emailAluno.message}</span>}
             </Grid>
             <Grid size={6}>
-              <TextField fullWidth type="password" label="Senha" {...register('password')} />
+              <TextField InputLabelProps={{ shrink: true }} fullWidth type="password" label="Senha" {...register('password')} />
               {errors.password && <span style={{ color: 'red' }}>{errors.password.message}</span>}
             </Grid>
 
             <Grid size={8}>
-              <TextField fullWidth label="Endereço" {...register('endereco')} />
+              <TextField InputLabelProps={{ shrink: true }} fullWidth label="Endereço" {...register('endereco')} />
               {errors.endereco && <span style={{ color: 'red' }}>{errors.endereco.message}</span>}
             </Grid>
             <Grid size={4}>
-              <TextField fullWidth label="Estado" {...register('estado')} />
+              <TextField InputLabelProps={{ shrink: true }} fullWidth label="Estado" {...register('estado')} />
               {errors.estado && <span style={{ color: 'red' }}>{errors.estado.message}</span>}
             </Grid>
 
             <Grid size={8}>
-              <TextField fullWidth label="Cidade" {...register('cidade')} />
+              <TextField InputLabelProps={{ shrink: true }} fullWidth label="Cidade" {...register('cidade')} />
               {errors.cidade && <span style={{ color: 'red' }}>{errors.cidade.message}</span>}
             </Grid>
             <Grid size={4}>
-              <TextField fullWidth label="CEP" {...register('cep')} />
+              <TextField
+                InputLabelProps={{ shrink: true }}
+                fullWidth
+                label="CEP"
+                {...register('cep', {
+                  onBlur: (event) => handleCepBlur(event.target.value),
+                })}
+              />
               {errors.cep && <span style={{ color: 'red' }}>{errors.cep.message}</span>}
             </Grid>
 
             {/* Botão Salvar */}
             <Grid size={12} textAlign="right">
               <Button type="submit" variant="contained" color="success">
-                Salvar
+                {isEditing ? 'Atualizar' : 'Salvar'}
               </Button>
             </Grid>
           </Grid>

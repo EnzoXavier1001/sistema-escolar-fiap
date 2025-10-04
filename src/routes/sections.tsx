@@ -7,9 +7,11 @@ import { varAlpha } from 'minimal-shared/utils';
 import Box from '@mui/material/Box';
 import LinearProgress, { linearProgressClasses } from '@mui/material/LinearProgress';
 
-import { AuthLayout } from 'src/layouts/auth';
 import { DashboardLayout } from 'src/layouts/dashboard';
 import { StudentCreate } from 'src/pages/Students/create';
+
+import { PublicRoute } from './public-route';
+import { PrivateRoute } from './private-route';
 
 // ----------------------------------------------------------------------
 
@@ -39,7 +41,6 @@ const renderFallback = () => (
     />
   </Box>
 );
-
 export const routesSection: RouteObject[] = [
   {
     element: (
@@ -50,24 +51,54 @@ export const routesSection: RouteObject[] = [
       </DashboardLayout>
     ),
     children: [
-      { index: true, element: <DashboardPage /> },
-      { path: 'students', element: <StudentsPage /> },
-      { path: 'students/new', element: <StudentCreate /> },
-      { path: 'products', element: <ProductsPage /> },
+      { index: true, element: <PrivateRoute><DashboardPage /></PrivateRoute> },
       { path: 'blog', element: <BlogPage /> },
+
+      { 
+        path: 'students', 
+        element: (
+          <PrivateRoute>
+            <StudentsPage />
+          </PrivateRoute>
+        ) 
+      },
+
+      { 
+        path: 'students/new', 
+        element: (
+          <PrivateRoute>
+            <StudentCreate />
+          </PrivateRoute>
+        ) 
+      },
+
+      { 
+        path: 'students/edit/:id', 
+        element: (
+          <PrivateRoute>
+            <StudentCreate />
+          </PrivateRoute>
+        ) 
+      },
+
+      { 
+        path: 'products', 
+        element: (
+          <PrivateRoute>
+            <ProductsPage />
+          </PrivateRoute>
+        ) 
+      },
     ],
   },
   {
     path: 'sign-in',
     element: (
-      <AuthLayout>
+      <PublicRoute>
         <SignInPage />
-      </AuthLayout>
+      </PublicRoute>
     ),
   },
-  {
-    path: '404',
-    element: <Page404 />,
-  },
+  { path: '404', element: <Page404 /> },
   { path: '*', element: <Page404 /> },
 ];
