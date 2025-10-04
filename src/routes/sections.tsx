@@ -12,12 +12,14 @@ import { StudentCreate } from 'src/pages/Students/create';
 
 import { PublicRoute } from './public-route';
 import { PrivateRoute } from './private-route';
+import { CourseCreate } from 'src/pages/Courses/create';
 
 // ----------------------------------------------------------------------
 
 export const DashboardPage = lazy(() => import('src/pages/dashboard'));
 export const BlogPage = lazy(() => import('src/pages/blog'));
 export const StudentsPage = lazy(() => import('src/pages/Students'));
+export const CoursesPage = lazy(() => import('src/pages/Courses'));
 export const SignInPage = lazy(() => import('src/pages/sign-in'));
 export const ProductsPage = lazy(() => import('src/pages/products'));
 export const Page404 = lazy(() => import('src/pages/page-not-found'));
@@ -86,6 +88,32 @@ export const routesSection: RouteObject[] = [
         element: (
           <PrivateRoute>
             <ProductsPage />
+          </PrivateRoute>
+        ) 
+      },
+
+       { 
+        path: 'courses', 
+        element: (
+          <PrivateRoute>
+            <CoursesPage />
+          </PrivateRoute>
+        ) 
+      },
+
+        { 
+        path: 'courses/new', 
+        element: (
+          <PrivateRoute>
+            <CourseCreate />
+          </PrivateRoute>
+        ) 
+      },
+       { 
+        path: 'courses/edit/:id', 
+        element: (
+          <PrivateRoute>
+            <CourseCreate />
           </PrivateRoute>
         ) 
       },
