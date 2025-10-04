@@ -28,4 +28,9 @@ export const navData = [
     path: '/courses',
     icon: icon('ic-user'),
   },
+      {
+    title: 'Matrículas',
+    path: '/enrollments',
+    icon: icon('ic-user'),
+  },
 ];
