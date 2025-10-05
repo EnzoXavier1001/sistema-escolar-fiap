@@ -7,13 +7,14 @@ import { varAlpha } from 'minimal-shared/utils';
 import Box from '@mui/material/Box';
 import LinearProgress, { linearProgressClasses } from '@mui/material/LinearProgress';
 
+import { PushesCreate } from 'src/pages/Pushes/create';
 import { DashboardLayout } from 'src/layouts/dashboard';
+import { CourseCreate } from 'src/pages/Courses/create';
 import { StudentCreate } from 'src/pages/Students/create';
+import { EnrollmentCreate } from 'src/pages/Enrollment/create';
 
 import { PublicRoute } from './public-route';
 import { PrivateRoute } from './private-route';
-import { CourseCreate } from 'src/pages/Courses/create';
-import { EnrollmentCreate } from 'src/pages/Enrollment/create';
 
 // ----------------------------------------------------------------------
 
@@ -21,6 +22,7 @@ export const DashboardPage = lazy(() => import('src/pages/dashboard'));
 export const BlogPage = lazy(() => import('src/pages/blog'));
 export const StudentsPage = lazy(() => import('src/pages/Students'));
 export const CoursesPage = lazy(() => import('src/pages/Courses'));
+export const PushesPage = lazy(() => import('src/pages/Pushes'));
 export const EnrollmentPage = lazy(() => import('src/pages/Enrollment'));
 export const SignInPage = lazy(() => import('src/pages/sign-in'));
 export const ProductsPage = lazy(() => import('src/pages/products'));
@@ -90,6 +92,32 @@ export const routesSection: RouteObject[] = [
         element: (
           <PrivateRoute>
             <ProductsPage />
+          </PrivateRoute>
+        ) 
+      },
+
+        { 
+        path: 'pushes', 
+        element: (
+          <PrivateRoute>
+            <PushesPage />
+          </PrivateRoute>
+        ) 
+      },
+
+      { 
+        path: 'pushes/new', 
+        element: (
+          <PrivateRoute>
+            <PushesCreate />
+          </PrivateRoute>
+        ) 
+      },
+       { 
+        path: 'pushes/edit/:id', 
+        element: (
+          <PrivateRoute>
+            <PushesCreate />
           </PrivateRoute>
         ) 
       },

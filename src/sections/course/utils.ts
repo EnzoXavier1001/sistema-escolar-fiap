@@ -1,7 +1,7 @@
 
 // ----------------------------------------------------------------------
 
-import { ICourse } from "src/@types/Course";
+import type { ICourse } from "src/@types/Course";
 
 export const visuallyHidden = {
   border: 0,

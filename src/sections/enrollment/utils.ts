@@ -1,8 +1,7 @@
 
 // ----------------------------------------------------------------------
 
-import { ICourse } from "src/@types/Course";
-import { IEnrollment } from "src/@types/Enrollment";
+import type { IEnrollment } from "src/@types/Enrollment";
 
 export const visuallyHidden = {
   border: 0,

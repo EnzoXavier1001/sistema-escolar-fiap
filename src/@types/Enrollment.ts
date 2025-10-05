@@ -1,4 +1,4 @@
-import { ICourse } from "./Course";
+import type { ICourse } from "./Course";
 
 export type IEnrollment = {
     idMatricula: string;

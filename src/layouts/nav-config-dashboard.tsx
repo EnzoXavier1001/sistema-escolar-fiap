@@ -1,9 +1,10 @@
-import { Label } from 'src/components/label';
-import { SvgColor } from 'src/components/svg-color';
-
-// ----------------------------------------------------------------------
-
-const icon = (name: string) => <SvgColor src={`/assets/icons/navbar/${name}.svg`} />;
+import {
+  SchoolOutlined,
+  MenuBookOutlined,
+  DashboardOutlined,
+  AssignmentOutlined,
+  NotificationsOutlined,
+} from '@mui/icons-material';
 
 export type NavItem = {
   title: string;
@@ -12,25 +13,30 @@ export type NavItem = {
   info?: React.ReactNode;
 };
 
-export const navData = [
+export const navData: NavItem[] = [
   {
     title: 'Dashboard',
     path: '/',
-    icon: icon('ic-analytics'),
+    icon: <DashboardOutlined />,
   },
   {
     title: 'Estudantes',
     path: '/students',
-    icon: icon('ic-user'),
+    icon: <SchoolOutlined />,
   },
-    {
+  {
     title: 'Cursos',
     path: '/courses',
-    icon: icon('ic-user'),
+    icon: <MenuBookOutlined />,
   },
-      {
+  {
     title: 'Matrículas',
     path: '/enrollments',
-    icon: icon('ic-user'),
+    icon: <AssignmentOutlined />,
+  },
+  {
+    title: 'Lista de envios',
+    path: '/pushes',
+    icon: <NotificationsOutlined />,
   },
 ];

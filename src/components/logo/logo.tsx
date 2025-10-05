@@ -1,14 +1,9 @@
-import type { LinkProps } from '@mui/material/Link';
 
-import { useId } from 'react';
-import { mergeClasses } from 'minimal-shared/utils';
 
 import Link from '@mui/material/Link';
-import { styled, useTheme } from '@mui/material/styles';
+import { styled } from '@mui/material/styles';
 
 import { RouterLink } from 'src/routes/components';
-
-import { logoClasses } from './classes';
 
 import logo from '../../../public/assets/images/logo.png';
 

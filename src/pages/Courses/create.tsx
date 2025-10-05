@@ -1,9 +1,9 @@
 import { z } from 'zod';
-import { useEffect } from 'react';
-import { useParams } from 'react-router-dom';
-import { useForm } from 'react-hook-form';
-import { zodResolver } from '@hookform/resolvers/zod';
 import Swal from 'sweetalert2';
+import { useEffect } from 'react';
+import { useForm } from 'react-hook-form';
+import { useParams } from 'react-router-dom';
+import { zodResolver } from '@hookform/resolvers/zod';
 
 import Box from '@mui/material/Box';
 import Card from '@mui/material/Card';
@@ -14,8 +14,8 @@ import Typography from '@mui/material/Typography';
 
 import { useAuth } from 'src/hooks/useAuth';
 
-import { DashboardContent } from 'src/layouts/dashboard';
 import { CourseService } from 'src/services/courses';
+import { DashboardContent } from 'src/layouts/dashboard';
 
 const CourseSchema = z.object({
   tituloCurso: z.string().min(3, 'O título do curso deve ter no mínimo 3 caracteres').max(100, 'O título do curso deve ter no máximo 100 caracteres'),

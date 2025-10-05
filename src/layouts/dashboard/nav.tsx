@@ -6,11 +6,14 @@ import { varAlpha } from 'minimal-shared/utils';
 import Box from '@mui/material/Box';
 import ListItem from '@mui/material/ListItem';
 import { useTheme } from '@mui/material/styles';
+import { Avatar, Typography } from '@mui/material';
 import ListItemButton from '@mui/material/ListItemButton';
 import Drawer, { drawerClasses } from '@mui/material/Drawer';
 
 import { usePathname } from 'src/routes/hooks';
 import { RouterLink } from 'src/routes/components';
+
+import { useAuth } from 'src/hooks/useAuth';
 
 import { Logo } from 'src/components/logo';
 import { Scrollbar } from 'src/components/scrollbar';
@@ -102,12 +105,41 @@ export function NavMobile({
 
 export function NavContent({ data, slots,  sx }: NavContentProps) {
   const pathname = usePathname();
+  const { user } = useAuth();
 
   return (
     <>
       <Logo />
 
       {slots?.topArea}
+
+      <Box
+      sx={{
+        display: 'flex',
+        alignItems: 'center',
+        gap: 2,
+        p: 2,
+        bgcolor: '#fff',
+        borderRadius: 2,
+        boxShadow: 1,
+        maxWidth: 300,
+        margin: '20px 0',
+      }}
+    >
+      <Avatar
+        alt={user?.nomeProfessor}
+        src="/path/to/avatar.jpg"
+        sx={{ width: 48, height: 48 }}
+      />
+      <Box>
+        <Typography variant="subtitle1" sx={{ fontWeight: 600 }}>
+          {user?.nomeProfessor}
+        </Typography>
+        <Typography variant="body2" sx={{ color: 'text.secondary' }}>
+          Administrador
+        </Typography>
+      </Box>
+    </Box>
 
       <Scrollbar fillContent>
         <Box

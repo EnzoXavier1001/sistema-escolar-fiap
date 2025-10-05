@@ -1,156 +1,120 @@
+import type { IPush } from 'src/@types/Push';
+
+import { useState, useEffect } from 'react';
+
 import Grid from '@mui/material/Grid';
+import { Box, Card } from '@mui/material';
 import Typography from '@mui/material/Typography';
+import BarChartIcon from '@mui/icons-material/BarChart';
 
-import { DashboardContent } from 'src/layouts/dashboard';
-import { _posts, _tasks, _traffic, _timeline } from 'src/_mock';
+import { useAuth } from 'src/hooks/useAuth';
 
-import { AnalyticsNews } from '../analytics-news';
-import { AnalyticsTasks } from '../analytics-tasks';
-import { AnalyticsCurrentVisits } from '../analytics-current-visits';
-import { AnalyticsOrderTimeline } from '../analytics-order-timeline';
-import { AnalyticsWebsiteVisits } from '../analytics-website-visits';
-import { AnalyticsWidgetSummary } from '../analytics-widget-summary';
-import { AnalyticsTrafficBySite } from '../analytics-traffic-by-site';
-import { AnalyticsCurrentSubject } from '../analytics-current-subject';
-import { AnalyticsConversionRates } from '../analytics-conversion-rates';
+import { PushesService } from 'src/services/pushes';
+import { StudentService } from 'src/services/student';
+import { EnrollmentService } from 'src/services/enrollment';
 
-// ----------------------------------------------------------------------
+import ilustrationImg from '../../../../public/assets/illustrations/illustration_seo.png'
+
+type PushCardProps = {
+  title: string;
+  value: number | string;
+  iconColor?: string;
+  iconBgColor?: string;
+};
 
 export function OverviewAnalyticsView() {
+  const { user, token } = useAuth();
+  const [pushes, setPushes] = useState<IPush[]>([]);
+  const [enrollments, setEnrollments] = useState<number>(0);
+  const [students, setStudents] = useState<number>(0);
+
+  useEffect(() => {
+    async function fetchPushes() {
+      try {
+        const { data } = await PushesService.getAll(token!);
+        console.log(data)
+        setPushes(data);
+      } catch (error) {
+        console.error('Error fetching pushes:', error);
+      }
+    }
+    fetchPushes();
+    fetchEnrollments();
+    fetchStudents();
+  }, []);
+
+  async function fetchEnrollments() {
+    const { data } = await EnrollmentService.getAll(token!);
+    setEnrollments(data.length);
+  }
+
+  async function fetchStudents() {
+    const { data } = await StudentService.getAll();
+    setStudents(data.length);
+  }
+
+const totalPushes = pushes
+  .flatMap(push => push.push_to_send) 
+  .filter(p => p.enviado)          
+  .length;                     
+
+  const pushesIcon = [
+    { title: 'Total de push enviado', value: totalPushes, iconColor: '#00C853', iconBgColor: 'rgba(0, 200, 83, 0.1)' },
+    { title: 'Alunos', value: students, iconColor: '#FFC107', iconBgColor: 'rgba(255, 193, 7, 0.1)' },
+    { title: 'Matriculas', value: enrollments, iconColor: '#2979FF', iconBgColor: 'rgba(41, 121, 255, 0.1)' },
+  ];
+
   return (
-    <DashboardContent maxWidth="xl">
+    <Box px={{ xs: 2, md: 4 }}>
       <Typography variant="h4" sx={{ mb: { xs: 3, md: 5 } }}>
-        Hi, Welcome back 👋
+        Olá, bem-vindo de volta{' '}
+        <Box component="span" sx={{ color: 'primary.main', fontWeight: 700 }}>
+          {user?.nomeProfessor}
+        </Box>
       </Typography>
 
+      <Card sx={{ display: 'flex', alignItems: 'center', marginBottom: 5, justifyContent: 'space-between', bgcolor: '#F1EDF9', p: { xs: 3, md: 4 }, borderRadius: 3, boxShadow: 'none', }} > <Box> <Typography variant="h5" sx={{ color: '#4B2E83', fontWeight: 700, lineHeight: 1.3, }} > Bem-vindo <br /> Ferramenta de Gestão </Typography> <Typography variant="body2" sx={{ mt: 1.5, color: 'text.secondary', maxWidth: 340, }} > Nesta ferramenta você terá acesso à gestão da ferramenta </Typography> </Box> <Box component="img" src={ilustrationImg} alt="Ilustração de boas-vindas" sx={{ width: { xs: 120, md: 160 }, height: 'auto', }} /> </Card>
+
       <Grid container spacing={3}>
-        <Grid size={{ xs: 12, sm: 6, md: 3 }}>
-          <AnalyticsWidgetSummary
-            title="Weekly sales"
-            percent={2.6}
-            total={714000}
-            icon={<img alt="Weekly sales" src="/assets/icons/glass/ic-glass-bag.svg" />}
-            chart={{
-              categories: ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug'],
-              series: [22, 8, 35, 50, 82, 84, 77, 12],
-            }}
-          />
-        </Grid>
+        {pushesIcon.map((push, index) => (
+          <Grid size={4}key={index}>
+            <Card
+              sx={{
+                p: 3,
+                display: 'flex',
+                alignItems: 'center',
+                justifyContent: 'space-between',
+                borderRadius: 3,
+                boxShadow: '0 4px 20px rgba(0,0,0,0.05)',
+              }}
+            >
+              <Box>
+                <Typography variant="subtitle2" color="text.secondary" sx={{ mb: 1 }}>
+                  {push.title}
+                </Typography>
+                <Typography variant="h4" sx={{ fontWeight: 700, color: 'text.primary' }}>
+                  {push.value}
+                </Typography>
+              </Box>
 
-        <Grid size={{ xs: 12, sm: 6, md: 3 }}>
-          <AnalyticsWidgetSummary
-            title="New users"
-            percent={-0.1}
-            total={1352831}
-            color="secondary"
-            icon={<img alt="New users" src="/assets/icons/glass/ic-glass-users.svg" />}
-            chart={{
-              categories: ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug'],
-              series: [56, 47, 40, 62, 73, 30, 23, 54],
-            }}
-          />
-        </Grid>
-
-        <Grid size={{ xs: 12, sm: 6, md: 3 }}>
-          <AnalyticsWidgetSummary
-            title="Purchase orders"
-            percent={2.8}
-            total={1723315}
-            color="warning"
-            icon={<img alt="Purchase orders" src="/assets/icons/glass/ic-glass-buy.svg" />}
-            chart={{
-              categories: ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug'],
-              series: [40, 70, 50, 28, 70, 75, 7, 64],
-            }}
-          />
-        </Grid>
-
-        <Grid size={{ xs: 12, sm: 6, md: 3 }}>
-          <AnalyticsWidgetSummary
-            title="Messages"
-            percent={3.6}
-            total={234}
-            color="error"
-            icon={<img alt="Messages" src="/assets/icons/glass/ic-glass-message.svg" />}
-            chart={{
-              categories: ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug'],
-              series: [56, 30, 23, 54, 47, 40, 62, 73],
-            }}
-          />
-        </Grid>
-
-        <Grid size={{ xs: 12, md: 6, lg: 4 }}>
-          <AnalyticsCurrentVisits
-            title="Current visits"
-            chart={{
-              series: [
-                { label: 'America', value: 3500 },
-                { label: 'Asia', value: 2500 },
-                { label: 'Europe', value: 1500 },
-                { label: 'Africa', value: 500 },
-              ],
-            }}
-          />
-        </Grid>
-
-        <Grid size={{ xs: 12, md: 6, lg: 8 }}>
-          <AnalyticsWebsiteVisits
-            title="Website visits"
-            subheader="(+43%) than last year"
-            chart={{
-              categories: ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep'],
-              series: [
-                { name: 'Team A', data: [43, 33, 22, 37, 67, 68, 37, 24, 55] },
-                { name: 'Team B', data: [51, 70, 47, 67, 40, 37, 24, 70, 24] },
-              ],
-            }}
-          />
-        </Grid>
-
-        <Grid size={{ xs: 12, md: 6, lg: 8 }}>
-          <AnalyticsConversionRates
-            title="Conversion rates"
-            subheader="(+43%) than last year"
-            chart={{
-              categories: ['Italy', 'Japan', 'China', 'Canada', 'France'],
-              series: [
-                { name: '2022', data: [44, 55, 41, 64, 22] },
-                { name: '2023', data: [53, 32, 33, 52, 13] },
-              ],
-            }}
-          />
-        </Grid>
-
-        <Grid size={{ xs: 12, md: 6, lg: 4 }}>
-          <AnalyticsCurrentSubject
-            title="Current subject"
-            chart={{
-              categories: ['English', 'History', 'Physics', 'Geography', 'Chinese', 'Math'],
-              series: [
-                { name: 'Series 1', data: [80, 50, 30, 40, 100, 20] },
-                { name: 'Series 2', data: [20, 30, 40, 80, 20, 80] },
-                { name: 'Series 3', data: [44, 76, 78, 13, 43, 10] },
-              ],
-            }}
-          />
-        </Grid>
-
-        <Grid size={{ xs: 12, md: 6, lg: 8 }}>
-          <AnalyticsNews title="News" list={_posts.slice(0, 5)} />
-        </Grid>
-
-        <Grid size={{ xs: 12, md: 6, lg: 4 }}>
-          <AnalyticsOrderTimeline title="Order timeline" list={_timeline} />
-        </Grid>
-
-        <Grid size={{ xs: 12, md: 6, lg: 4 }}>
-          <AnalyticsTrafficBySite title="Traffic by site" list={_traffic} />
-        </Grid>
-
-        <Grid size={{ xs: 12, md: 6, lg: 8 }}>
-          <AnalyticsTasks title="Tasks" list={_tasks} />
-        </Grid>
+              <Box
+                sx={{
+                  bgcolor: push.iconBgColor,
+                  color: push.iconColor,
+                  borderRadius: '50%',
+                  width: 60,
+                  height: 60,
+                  display: 'flex',
+                  alignItems: 'center',
+                  justifyContent: 'center',
+                }}
+              >
+                <BarChartIcon sx={{ fontSize: 32 }} />
+              </Box>
+            </Card>
+          </Grid>
+        ))}
       </Grid>
-    </DashboardContent>
+    </Box>
   );
 }

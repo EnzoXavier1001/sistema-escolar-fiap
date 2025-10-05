@@ -1,5 +1,7 @@
-import type { IStudent } from 'src/@types/Student';
 
+import type { ICourse } from 'src/@types/Course';
+
+import Swal from 'sweetalert2';
 import { useNavigate } from 'react-router-dom';
 import { useState, useEffect, useCallback } from 'react';
 
@@ -11,8 +13,10 @@ import TableBody from '@mui/material/TableBody';
 import Typography from '@mui/material/Typography';
 import TableContainer from '@mui/material/TableContainer';
 import TablePagination from '@mui/material/TablePagination';
-import Swal from 'sweetalert2';
 
+import { useAuth } from 'src/hooks/useAuth';
+
+import { CourseService } from 'src/services/courses';
 import { DashboardContent } from 'src/layouts/dashboard';
 
 import { Iconify } from 'src/components/iconify';
@@ -20,14 +24,10 @@ import { Scrollbar } from 'src/components/scrollbar';
 
 import { TableNoData } from '../table-no-data';
 import { CourseTableRow } from '../course-table-row';
-import { CourseTableHead } from '../course-table-head';
 import { TableEmptyRows } from '../table-empty-rows';
+import { CourseTableHead } from '../course-table-head';
 import { CourseTableToolbar } from '../course-table-toolbar';
 import { emptyRows, applyFilter, getComparator } from '../utils';
-import { CourseService } from 'src/services/courses';
-import { ICourse } from 'src/@types/Course';
-import { useAuth } from 'src/hooks/useAuth';
-import { get } from 'http';
 // ----------------------------------------------------------------------
 
 export function CourseView() {

@@ -1,6 +1,8 @@
 
+import type { ICourse } from 'src/@types/Course';
+
+import { NavLink } from 'react-router-dom';
 import { useState, useCallback } from 'react';
-import { NavLink, useNavigate } from 'react-router-dom';
 
 import Dialog from '@mui/material/Dialog';
 import Button from '@mui/material/Button';
@@ -14,10 +16,7 @@ import DialogTitle from '@mui/material/DialogTitle';
 import DialogActions from '@mui/material/DialogActions';
 import MenuItem, { menuItemClasses } from '@mui/material/MenuItem';
 
-import { useAuth } from 'src/hooks/useAuth';
-
 import { Iconify } from 'src/components/iconify';
-import type { ICourse } from 'src/@types/Course';
 
 // ----------------------------------------------------------------------
 

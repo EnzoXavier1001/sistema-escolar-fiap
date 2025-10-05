@@ -1,4 +1,5 @@
 import { CONFIG } from 'src/config-global';
+
 import { EnrollmentView } from 'src/sections/enrollment/view';
 
 export default function Page() {

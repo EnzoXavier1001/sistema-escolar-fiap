@@ -1,4 +1,7 @@
 
+import type { IEnrollment } from 'src/@types/Enrollment';
+
+import Swal from 'sweetalert2';
 import { useNavigate } from 'react-router-dom';
 import { useState, useEffect, useCallback } from 'react';
 
@@ -10,22 +13,21 @@ import TableBody from '@mui/material/TableBody';
 import Typography from '@mui/material/Typography';
 import TableContainer from '@mui/material/TableContainer';
 import TablePagination from '@mui/material/TablePagination';
-import Swal from 'sweetalert2';
+
+import { useAuth } from 'src/hooks/useAuth';
 
 import { DashboardContent } from 'src/layouts/dashboard';
+import { EnrollmentService } from 'src/services/enrollment';
 
 import { Iconify } from 'src/components/iconify';
 import { Scrollbar } from 'src/components/scrollbar';
 
 import { TableNoData } from '../table-no-data';
+import { TableEmptyRows } from '../table-empty-rows';
 import { EnrollmentTableRow} from '../enrollment-table-row';
 import { EnrollmentTableHead } from '../enrollment-table-head';
-import { TableEmptyRows } from '../table-empty-rows';
-import { EnrollmentTableToolbar } from '../enrollment-table-toolbar';
 import { emptyRows, applyFilter, getComparator } from '../utils';
-import { useAuth } from 'src/hooks/useAuth';
-import { EnrollmentService } from 'src/services/enrollment';
-import { IEnrollment } from 'src/@types/Enrollment';
+import { EnrollmentTableToolbar } from '../enrollment-table-toolbar';
 
 export function EnrollmentView() {
   const { token } = useAuth();
