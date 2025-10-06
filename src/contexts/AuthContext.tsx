@@ -1,6 +1,9 @@
-import { ReactNode, useState, useEffect, createContext } from "react";
+import type { ReactNode} from "react";
+
 import { jwtDecode } from "jwt-decode";
 import { useNavigate } from "react-router-dom";
+import { useState, useEffect, createContext } from "react";
+
 import { UserService } from "src/services/user";
 
 interface User {

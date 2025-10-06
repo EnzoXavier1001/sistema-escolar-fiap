@@ -23,10 +23,10 @@ import { Iconify } from 'src/components/iconify';
 import { Scrollbar } from 'src/components/scrollbar';
 
 import { TableNoData } from '../table-no-data';
+import { PushTableRow} from '../push-table-row';
+import { PushTableHead } from '../push-table-head';
 import { TableEmptyRows } from '../table-empty-rows';
-import { EnrollmentTableRow} from '../push-table-row';
-import { EnrollmentTableHead } from '../push-table-head';
-import { EnrollmentTableToolbar } from '../push-table-toolbar';
+import { PushTableToolbar } from '../push-table-toolbar';
 import { emptyRows, applyFilter, getComparator } from '../utils';
 
 export function PushesView() {
@@ -89,7 +89,7 @@ export function PushesView() {
       </Box>
 
       <Card>
-        <EnrollmentTableToolbar
+        <PushTableToolbar
           numSelected={table.selected.length}
           filterName={filterName}
           onFilterName={(event: React.ChangeEvent<HTMLInputElement>) => {
@@ -101,7 +101,7 @@ export function PushesView() {
         <Scrollbar>
           <TableContainer sx={{ overflow: 'unset' }}>
             <Table sx={{ minWidth: 800 }}>
-              <EnrollmentTableHead
+              <PushTableHead
                 order={table.order}
                 orderBy={table.orderBy}
                 rowCount={pushes.length}
@@ -128,7 +128,7 @@ export function PushesView() {
                     table.page * table.rowsPerPage + table.rowsPerPage
                   )
                   .map((row) => (
-                    <EnrollmentTableRow
+                    <PushTableRow
                       key={row.idPush}
                       row={row}
                       handleDelete={handleDelete}

@@ -44,7 +44,6 @@ export default function App({ children }: AppProps) {
     <AuthProvider>
     <ThemeProvider>
       {children}
-      {githubButton()}
     </ThemeProvider>
     </AuthProvider>
 

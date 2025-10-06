@@ -7,7 +7,7 @@ import { PushesView } from 'src/sections/pushes/view';
 export default function Page() {
   return (
     <>
-      <title>{`Estudantes - ${CONFIG.appName}`}</title>
+      <title>{`Lista de envios - ${CONFIG.appName}`}</title>
 
       <PushesView />
     </>

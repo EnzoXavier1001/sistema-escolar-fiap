@@ -1,22 +1,11 @@
 
 import type { IEnrollment } from 'src/@types/Enrollment';
 
-import { NavLink } from 'react-router-dom';
 import { useState, useCallback } from 'react';
 
-import Dialog from '@mui/material/Dialog';
-import Button from '@mui/material/Button';
-import Popover from '@mui/material/Popover';
 import TableRow from '@mui/material/TableRow';
-import Checkbox from '@mui/material/Checkbox';
-import MenuList from '@mui/material/MenuList';
 import TableCell from '@mui/material/TableCell';
-import IconButton from '@mui/material/IconButton';
-import DialogTitle from '@mui/material/DialogTitle';
-import DialogActions from '@mui/material/DialogActions';
-import MenuItem, { menuItemClasses } from '@mui/material/MenuItem';
 
-import { Iconify } from 'src/components/iconify';
 
 // ----------------------------------------------------------------------
 
@@ -58,9 +47,9 @@ export function EnrollmentTableRow({ row, selected, onSelectRow, handleDelete }:
   return (
     <>
       <TableRow hover tabIndex={-1} role="checkbox" selected={selected}>
-        <TableCell padding="checkbox">
+        {/* <TableCell padding="checkbox">
           <Checkbox disableRipple checked={selected} onChange={onSelectRow} />
-        </TableCell>
+        </TableCell> */}
 
         <TableCell component="th" scope="row">
           {row.idMatricula}
@@ -69,13 +58,13 @@ export function EnrollmentTableRow({ row, selected, onSelectRow, handleDelete }:
         <TableCell>{row.curso.tituloCurso}</TableCell>
         <TableCell>{row.aluno.nomeAluno}</TableCell>
 
-        <TableCell align="right">
+        {/* <TableCell align="right">
           <IconButton onClick={handleOpenPopover}>
             <Iconify icon="eva:more-vertical-fill" />
           </IconButton>
-        </TableCell>
+        </TableCell> */}
       </TableRow>
-
+{/* 
       <Popover
         open={!!openPopover}
         anchorEl={openPopover}
@@ -113,9 +102,9 @@ export function EnrollmentTableRow({ row, selected, onSelectRow, handleDelete }:
             Inativar
           </MenuItem>
         </MenuList>
-      </Popover>
+      </Popover> */}
 
-      <Dialog open={openDialog} onClose={handleCloseDialog}>
+      {/* <Dialog open={openDialog} onClose={handleCloseDialog}>
         <DialogTitle>Deseja realmente inativar este curso?</DialogTitle>
         <DialogActions>
           <Button onClick={handleCloseDialog} color="inherit">
@@ -125,7 +114,7 @@ export function EnrollmentTableRow({ row, selected, onSelectRow, handleDelete }:
             Confirmar
           </Button>
         </DialogActions>
-      </Dialog>
+      </Dialog> */}
     </>
   );
 }

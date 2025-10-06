@@ -1,7 +1,5 @@
-import Tooltip from '@mui/material/Tooltip';
 import Toolbar from '@mui/material/Toolbar';
 import Typography from '@mui/material/Typography';
-import IconButton from '@mui/material/IconButton';
 import OutlinedInput from '@mui/material/OutlinedInput';
 import InputAdornment from '@mui/material/InputAdornment';
 
@@ -47,7 +45,7 @@ export function CourseTableToolbar({ numSelected, filterName, onFilterName }: Co
           sx={{ maxWidth: 320 }}
         />
       )}
-
+{/* 
       {numSelected > 0 ? (
         <Tooltip title="Delete">
           <IconButton>
@@ -60,7 +58,7 @@ export function CourseTableToolbar({ numSelected, filterName, onFilterName }: Co
             <Iconify icon="ic:round-filter-list" />
           </IconButton>
         </Tooltip>
-      )}
+      )} */}
     </Toolbar>
   );
 }

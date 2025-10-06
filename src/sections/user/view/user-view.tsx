@@ -1,5 +1,6 @@
 import type { IStudent } from 'src/@types/Student';
 
+import Swal from 'sweetalert2';
 import { useNavigate } from 'react-router-dom';
 import { useState, useEffect, useCallback } from 'react';
 
@@ -11,6 +12,8 @@ import TableBody from '@mui/material/TableBody';
 import Typography from '@mui/material/Typography';
 import TableContainer from '@mui/material/TableContainer';
 import TablePagination from '@mui/material/TablePagination';
+
+import { useAuth } from 'src/hooks/useAuth';
 
 import { StudentService } from 'src/services/student';
 import { DashboardContent } from 'src/layouts/dashboard';
@@ -27,6 +30,7 @@ import { emptyRows, applyFilter, getComparator } from '../utils';
 // ----------------------------------------------------------------------
 
 export function UserView() {
+  const { token } = useAuth()
   const table = useTable();
   const navigate = useNavigate();
 
@@ -40,17 +44,29 @@ export function UserView() {
     filterName,
   });
 
+  
   const notFound = !dataFiltered.length && !!filterName;
 
-  useEffect(() => {
-    async function getStudents() {
+ async function getStudents() {
       const { data } = await StudentService.getAll();
       console.log(data)
       setStudents(data);
     }
+  useEffect(() => {
+   
 
     getStudents()
   }, []);
+
+    async function handleDelete(id: string) {
+    try {
+      await StudentService.delete(id, token!);
+      Swal.fire('Sucesso', 'Estudante excluído com sucesso!', 'success');
+      getStudents();
+    } catch (error) {
+      Swal.fire('Erro', 'Não foi possível excluir o envio.', 'error');
+    }
+  }
 
   return (
     <DashboardContent>
@@ -115,6 +131,7 @@ export function UserView() {
                   .map((row) => (
                     <UserTableRow
                       key={row.idAluno}
+                      handleDelete={handleDelete}
                       row={row}
                       selected={table.selected.includes(row.idAluno)}
                       onSelectRow={() => table.onSelectRow(row.idAluno)}

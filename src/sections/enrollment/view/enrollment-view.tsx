@@ -117,7 +117,6 @@ export function EnrollmentView() {
                   { id: 'idMatricula', label: 'Código' },
                   { id: 'curso.tituloCurso', label: 'Curso' },
                   { id: 'aluno.nomeAluno', label: 'Aluno' },
-                  { id: 'actions', label: '' },
                 ]}
               />
               <TableBody>

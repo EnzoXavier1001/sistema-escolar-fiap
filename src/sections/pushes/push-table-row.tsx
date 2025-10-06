@@ -7,7 +7,6 @@ import Dialog from '@mui/material/Dialog';
 import Button from '@mui/material/Button';
 import Popover from '@mui/material/Popover';
 import TableRow from '@mui/material/TableRow';
-import Checkbox from '@mui/material/Checkbox';
 import MenuList from '@mui/material/MenuList';
 import TableCell from '@mui/material/TableCell';
 import IconButton from '@mui/material/IconButton';
@@ -19,19 +18,19 @@ import { Iconify } from 'src/components/iconify';
 
 // ----------------------------------------------------------------------
 
-type EnrollmentTableRowProps = {
+type PushTableRowProps = {
   row: IPush;
   selected: boolean;
   onSelectRow: () => void;
   handleDelete: (id: string) => void;
 };
 
-export function EnrollmentTableRow({
+export function PushTableRow({
   row,
   selected,
   onSelectRow,
   handleDelete,
-}: EnrollmentTableRowProps) {
+}: PushTableRowProps) {
   const [openPopover, setOpenPopover] = useState<HTMLButtonElement | null>(null);
   const [openDialog, setOpenDialog] = useState(false);
 
@@ -85,10 +84,6 @@ export function EnrollmentTableRow({
   return (
     <>
       <TableRow hover tabIndex={-1} role="checkbox" selected={selected}>
-        <TableCell padding="checkbox">
-          <Checkbox disableRipple checked={selected} onChange={onSelectRow} />
-        </TableCell>
-
         <TableCell component="th" scope="row">
           {row.curso.tituloCurso}
         </TableCell>
