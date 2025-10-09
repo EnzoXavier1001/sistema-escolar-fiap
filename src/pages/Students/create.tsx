@@ -1,4 +1,5 @@
 import { z } from 'zod';
+import Swal from 'sweetalert2';
 import { useEffect } from 'react';
 import { useParams } from 'react-router-dom';
 import { useForm, Controller } from 'react-hook-form';
@@ -60,7 +61,7 @@ export function StudentCreate() {
         response = await StudentService.update(id!, data, token!);
       } else {
         response = await StudentService.create(data, token!);
-        alert('Estudante cadastrado com sucesso!');
+        Swal.fire({ icon: 'success', title: 'Sucesso!', text: 'Estudante cadastrado com sucesso!' });
       }
       console.log(response);
     } catch (error) {

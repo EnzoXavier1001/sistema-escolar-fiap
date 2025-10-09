@@ -15,6 +15,8 @@ import { RouterLink } from 'src/routes/components';
 
 import { useAuth } from 'src/hooks/useAuth';
 
+import { _myAccount } from 'src/_mock';
+
 import { Logo } from 'src/components/logo';
 import { Scrollbar } from 'src/components/scrollbar';
 
@@ -126,11 +128,7 @@ export function NavContent({ data, slots,  sx }: NavContentProps) {
         margin: '20px 0',
       }}
     >
-      <Avatar
-        alt={user?.nomeProfessor}
-        src="/path/to/avatar.jpg"
-        sx={{ width: 48, height: 48 }}
-      />
+     <Avatar src={_myAccount.photoURL} alt={user?.nomeProfessor} />
       <Box>
         <Typography variant="subtitle1" sx={{ fontWeight: 600 }}>
           {user?.nomeProfessor}
